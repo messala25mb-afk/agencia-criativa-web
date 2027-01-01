@@ -23,7 +23,7 @@
         white-space: nowrap;
     }
 
-    &__logo-destaque {
+    &__logo__destaque {
         color: v.$cor-destaque;
     }
 
@@ -84,7 +84,7 @@
         margin-bottom: v.$espacamento-medio;
     }
 
-    &__imagem img {
+    &__imagem-img {
         width: 100%;
         display: block;
         border-radius: v.$raio-imagem;
@@ -153,10 +153,10 @@
     &__texto {
         margin-bottom: 1.5rem;
         color: v.$cor-texto-secundario;
+    }
 
-        strong {
-            color: v.$cor-principal;
-        }
+    &__texto-destaque {
+    color: v.$cor-principal;
     }
 }
 

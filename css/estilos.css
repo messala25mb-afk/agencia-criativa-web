@@ -118,7 +118,7 @@ section {
   text-decoration: none;
   white-space: nowrap;
 }
-.cabecalho__logo-destaque {
+.cabecalho__logo__destaque {
   color: #ff8a3d;
 }
 .cabecalho__lista {
@@ -165,7 +165,7 @@ section {
   font-size: 1.1rem;
   margin-bottom: 2rem;
 }
-.inicio__imagem img {
+.inicio__imagem-img {
   width: 100%;
   display: block;
   border-radius: 1rem;
@@ -216,7 +216,7 @@ section {
   margin-bottom: 1.5rem;
   color: #626b7b;
 }
-.contato__texto strong {
+.contato__texto-destaque {
   color: #101a30;
 }
 
