@@ -1,0 +1,25 @@
+
+@use 'variaveis' as v;
+
+// CONFIGURAÇÕES GERAIS
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: v.$fonte-principal;
+    background-color: v.$cor-fundo;
+    color: v.$cor-texto;
+    line-height: 1.6;
+}
+
+section {
+    scroll-margin-top: 2rem;
+}

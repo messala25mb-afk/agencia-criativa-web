@@ -1,0 +1,101 @@
+
+@use 'variaveis' as v;
+@use 'mixins' as m;
+
+
+// TÍTULOS DAS SEÇÕES
+
+.titulo-secao {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: v.$espacamento-medio;
+    color: v.$cor-principal;
+
+    &__destaque {
+        color: v.$cor-destaque;
+    }
+}
+
+
+// BOTÕES
+
+.botao {
+    @include m.botao-padrao;
+}
+
+
+// CARTÕES
+
+.cartao {
+    background-color: v.$cor-branco;
+    padding: v.$espacamento-medio;
+    border-radius: v.$raio-cartao;
+    box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+
+    &:hover {
+        transform: translateY(-0.3rem);
+    }
+
+    &__titulo {
+        color: v.$cor-destaque;
+        margin-bottom: v.$espacamento-pequeno;
+    }
+
+    &__texto {
+        color: v.$cor-texto-secundario;
+    }
+
+    &--depoimento {
+        background-color: v.$cor-fundo;
+    }
+
+    &__autor {
+        margin-top: 1.5rem;
+        color: v.$cor-principal;
+    }
+
+    &__descricao {
+        color: v.$cor-texto-secundario;
+    }
+}
+
+
+// FORMULÁRIO
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: v.$espacamento-pequeno;
+
+    &__campo {
+        width: 100%;
+        padding: v.$espacamento-pequeno;
+        border: 1px solid v.$cor-borda;
+        border-radius: v.$raio-padrao;
+        font-family: inherit;
+        font-size: 1rem;
+
+        &:focus {
+            outline: 2px solid v.$cor-destaque;
+            border-color: transparent;
+        }
+
+        &--mensagem {
+            resize: vertical;
+        }
+    }
+
+    &__botao {
+        width: 100%;
+    }
+}
+
+
+// AJUSTE DOS TÍTULOS NO MOBILE
+
+@media (max-width: 650px) {
+    .titulo-secao {
+        font-size: 1.8rem;
+    }
+}

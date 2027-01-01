@@ -1,0 +1,28 @@
+
+// Importação das variáveis
+@use 'variaveis' as v;
+
+
+// MIXIN DE BOTÃO
+@mixin botao-padrao {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: v.$cor-destaque;
+    color: v.$cor-branco;
+    border: none;
+    border-radius: v.$raio-padrao;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        background-color: #e66f25;
+    }
+}
+
+
+// MIXIN DE ESPAÇAMENTO
+@mixin espacamento-secao($vertical, $horizontal) {
+    padding: $vertical $horizontal;
+}

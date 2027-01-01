@@ -1,0 +1,249 @@
+
+@use 'variaveis' as v;
+@use 'mixins' as m;
+@use 'sass:math';
+
+// CABEÇALHO
+
+.cabecalho {
+    width: 100%;
+    padding: 1.5rem 7%;
+    background-color: v.$cor-principal;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: v.$espacamento-medio;
+
+    &__logo {
+        color: v.$cor-branco;
+        font-size: 1.7rem;
+        font-weight: bold;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    &__logo-destaque {
+        color: v.$cor-destaque;
+    }
+
+    &__lista {
+        display: flex;
+        gap: 1.8rem;
+        list-style: none;
+    }
+
+    &__link {
+        color: v.$cor-branco;
+        text-decoration: none;
+        transition: 0.3s;
+
+        &:hover {
+            color: v.$cor-destaque;
+        }
+    }
+}
+
+
+// SEÇÃO INICIAL
+
+.inicio {
+    min-height: 85vh;
+    @include m.espacamento-secao(v.$espacamento-grande, 8%);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+
+    &__conteudo,
+    &__imagem {
+        flex: 1;
+    }
+
+    &__subtitulo {
+        color: v.$cor-destaque;
+        font-weight: bold;
+        letter-spacing: 0.1rem;
+    }
+
+    &__titulo {
+        font-size: clamp(2.3rem, 5vw, 3.8rem);
+        line-height: 1.2;
+        margin: 1.5rem 0;
+    }
+
+    &__destaque {
+        display: block;
+        color: v.$cor-destaque;
+    }
+
+    &__descricao {
+        color: v.$cor-texto-secundario;
+        font-size: 1.1rem;
+        margin-bottom: v.$espacamento-medio;
+    }
+
+    &__imagem img {
+        width: 100%;
+        display: block;
+        border-radius: v.$raio-imagem;
+        object-fit: cover;
+    }
+}
+
+
+// SOBRE NÓS
+
+.sobre {
+    @include m.espacamento-secao(v.$espacamento-grande, 12%);
+
+    background-color: v.$cor-branco;
+    text-align: center;
+
+    &__texto {
+        max-width: 55rem;
+        margin: math.div(v.$espacamento-medio, 2) auto;
+        color: v.$cor-texto-secundario;
+        font-size: 1.05rem;
+    }
+}
+
+
+// SERVIÇOS
+
+.servicos {
+    @include m.espacamento-secao(v.$espacamento-grande, 8%);
+
+    &__grade {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: v.$espacamento-medio;
+    }
+}
+
+
+// DEPOIMENTOS
+
+.depoimentos {
+    @include m.espacamento-secao(v.$espacamento-grande, 8%);
+
+    background-color: v.$cor-branco;
+
+    &__grade {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+
+// CONTATO
+
+.contato {
+    @include m.espacamento-secao(v.$espacamento-grande, 8%);
+
+    &__conteudo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+    }
+
+    &__texto {
+        margin-bottom: 1.5rem;
+        color: v.$cor-texto-secundario;
+
+        strong {
+            color: v.$cor-principal;
+        }
+    }
+}
+
+
+// RODAPÉ
+
+.rodape {
+    padding: v.$espacamento-medio;
+    background-color: v.$cor-principal;
+    color: v.$cor-branco;
+    text-align: center;
+
+    &__texto {
+        color: v.$cor-branco;
+    }
+}
+
+
+// RESPONSIVIDADE
+
+@media (max-width: 900px) {
+
+    .cabecalho {
+        padding: 1.5rem 4%;
+
+        &__lista {
+            gap: 1rem;
+        }
+    }
+
+    .inicio {
+        padding: 4rem 5%;
+        gap: v.$espacamento-medio;
+
+        &__titulo {
+            font-size: 2.5rem;
+        }
+    }
+
+    .depoimentos__grade {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .cabecalho {
+        flex-direction: column;
+        gap: 1.2rem;
+
+        &__lista {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 1.2rem;
+        }
+
+        &__link {
+            font-size: 0.85rem;
+        }
+    }
+
+    .inicio {
+        flex-direction: column;
+        text-align: center;
+        min-height: auto;
+        padding: 4rem 7%;
+
+        &__descricao {
+            font-size: 1rem;
+        }
+
+        &__imagem {
+            width: 100%;
+        }
+    }
+
+    .sobre,
+    .servicos,
+    .depoimentos,
+    .contato {
+        padding: 3.5rem 7%;
+    }
+
+    .servicos__grade,
+    .depoimentos__grade,
+    .contato__conteudo {
+        grid-template-columns: 1fr;
+    }
+}
